@@ -350,29 +350,28 @@ function addProductToCart() {
 
       return;
     }
-    
+
     /* MODIFICAÇÃO */
 
     item = {
-  category: selectedProduct.category,
+      category: selectedProduct.category,
 
-  name: selectedProduct.name,
+      name: selectedProduct.name,
 
-  quantity,
+      quantity,
 
-  type,
+      type,
 
-  price:
-    type === "cento"
-      ? selectedProduct.hundredPrice
-      : selectedProduct.unitPrice,
+      price:
+        type === "cento"
+          ? selectedProduct.hundredPrice
+          : selectedProduct.unitPrice,
 
-  total:
-    type === "cento"
-      ? selectedProduct.hundredPrice * quantity
-      : selectedProduct.unitPrice * quantity,
-};
-
+      total:
+        type === "cento"
+          ? selectedProduct.hundredPrice * quantity
+          : selectedProduct.unitPrice * quantity,
+    };
 
     /* item = {
       name: selectedProduct.name,
@@ -391,28 +390,24 @@ function addProductToCart() {
           ? selectedProduct.hundredPrice * quantity
           : selectedProduct.unitPrice * quantity,
     }; */
-
-
   } else if (selectedProduct.category === "pao") {
     const size = document.getElementById("breadSize").value;
 
+    /* MODIFICAÇÃO */
 
-  /* MODIFICAÇÃO */
+    item = {
+      category: selectedProduct.category,
 
+      name: selectedProduct.name,
 
-  item = {
-  category: selectedProduct.category,
+      quantity,
 
-  name: selectedProduct.name,
+      size,
 
-  quantity,
+      price: selectedProduct.sizes[size],
 
-  size,
-
-  price: selectedProduct.sizes[size],
-
-  total: selectedProduct.sizes[size] * quantity,
-};
+      total: selectedProduct.sizes[size] * quantity,
+    };
 
     /* item = {
       name: selectedProduct.name,
@@ -425,21 +420,20 @@ function addProductToCart() {
 
       total: selectedProduct.sizes[size] * quantity,
     }; */
-
   } else {
     /* MODIFICAÇÃO 3 */
 
     item = {
-  category: selectedProduct.category,
+      category: selectedProduct.category,
 
-  name: selectedProduct.name,
+      name: selectedProduct.name,
 
-  quantity,
+      quantity,
 
-  price: selectedProduct.price,
+      price: selectedProduct.price,
 
-  total: selectedProduct.price * quantity,
-};
+      total: selectedProduct.price * quantity,
+    };
 
     /* item = {
       name: selectedProduct.name,
@@ -744,7 +738,14 @@ document
 
     const address = document.getElementById("customerAddress").value;
 
-    const deliveryDate = document.getElementById("deliveryDate").value;
+    const deliveryDateRaw = document.getElementById("deliveryDate").value;
+
+    let deliveryDate = "";
+
+    if (deliveryDateRaw) {
+      const [year, month, day] = deliveryDateRaw.split("-");
+      deliveryDate = `${day}/${month}/${year.slice(-2)}`;
+    }
 
     const paymentMethod = document.getElementById("paymentMethod").value;
 

@@ -695,6 +695,22 @@ nav a:hover{
     resize:none;
 }
 
+#btn-enviar-pedido{
+    border:none;
+
+    background:#d63384;
+    color:#fff;
+
+    padding:15px;
+
+    border-radius:10px;
+
+    font-weight:600;
+
+    cursor:pointer;
+    /* background-color: black; */
+}
+
 .checkout-content button{
     border:none;
 
@@ -1050,6 +1066,8 @@ input[type="number"]{
     .category h3{
         font-size:1.5rem;
     }
+
+
 }
 
 /* ==================================
