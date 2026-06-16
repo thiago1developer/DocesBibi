@@ -263,6 +263,10 @@ function updateModalPrice() {
 
   const quantity = parseInt(document.getElementById("quantity").value) || 0;
 
+  if (typeof validateBreadOrder === "function" && !validateBreadOrder()) {
+    return;
+  }
+
   let total = 0;
 
   if (selectedProduct.category === "docinho") {
@@ -346,8 +350,31 @@ function addProductToCart() {
 
       return;
     }
+    
+    /* MODIFICAÇÃO */
 
     item = {
+  category: selectedProduct.category,
+
+  name: selectedProduct.name,
+
+  quantity,
+
+  type,
+
+  price:
+    type === "cento"
+      ? selectedProduct.hundredPrice
+      : selectedProduct.unitPrice,
+
+  total:
+    type === "cento"
+      ? selectedProduct.hundredPrice * quantity
+      : selectedProduct.unitPrice * quantity,
+};
+
+
+    /* item = {
       name: selectedProduct.name,
 
       quantity,
@@ -363,11 +390,31 @@ function addProductToCart() {
         type === "cento"
           ? selectedProduct.hundredPrice * quantity
           : selectedProduct.unitPrice * quantity,
-    };
+    }; */
+
+
   } else if (selectedProduct.category === "pao") {
     const size = document.getElementById("breadSize").value;
 
-    item = {
+
+  /* MODIFICAÇÃO */
+
+
+  item = {
+  category: selectedProduct.category,
+
+  name: selectedProduct.name,
+
+  quantity,
+
+  size,
+
+  price: selectedProduct.sizes[size],
+
+  total: selectedProduct.sizes[size] * quantity,
+};
+
+    /* item = {
       name: selectedProduct.name,
 
       quantity,
@@ -377,9 +424,24 @@ function addProductToCart() {
       price: selectedProduct.sizes[size],
 
       total: selectedProduct.sizes[size] * quantity,
-    };
+    }; */
+
   } else {
+    /* MODIFICAÇÃO 3 */
+
     item = {
+  category: selectedProduct.category,
+
+  name: selectedProduct.name,
+
+  quantity,
+
+  price: selectedProduct.price,
+
+  total: selectedProduct.price * quantity,
+};
+
+    /* item = {
       name: selectedProduct.name,
 
       quantity,
@@ -387,7 +449,7 @@ function addProductToCart() {
       price: selectedProduct.price,
 
       total: selectedProduct.price * quantity,
-    };
+    }; */
   }
 
   cart.push(item);
@@ -712,8 +774,13 @@ document
       itemsText += itemInfo + "\n";
     });
 
-    const message =
-`*NOVO PEDIDO*
+    if (typeof validateBreadDate === "function" && !validateBreadDate()) {
+      alert("Os pães são produzidos apenas aos sábados e domingos.");
+
+      return;
+    }
+
+    const message = `*NOVO PEDIDO*
 
 *CLIENTE*
 Nome: ${name}
