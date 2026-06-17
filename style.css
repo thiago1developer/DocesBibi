@@ -1090,7 +1090,10 @@ input[type="number"]{
     .inicio{
         font-size: 20px;
     }
-
+    .menu-toggle{
+        display:block;
+    }
+    
 }
 
 /* ==================================
@@ -1154,6 +1157,7 @@ RESPONSIVIDO BOTÃO HAMBURGUER
 
     .menu-toggle{
         display:block;
+
     }
 
     nav{
