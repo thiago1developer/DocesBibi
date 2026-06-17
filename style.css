@@ -1110,6 +1110,11 @@ input[type="number"]{
         right:15px;
         bottom:15px;
     }
+   
+    .cart-footer{
+        
+        margin-bottom: 20px;
+    }
 }
 
 /* ==================================
