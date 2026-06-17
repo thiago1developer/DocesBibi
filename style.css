@@ -1086,7 +1086,10 @@ input[type="number"]{
     .category h3{
         font-size:1.5rem;
     }
-
+    
+    .inicio{
+        font-size: 20px;
+    }
 
 }
 
@@ -1140,6 +1143,7 @@ input[type="number"]{
         
         margin-bottom: 20px;
     }
+    
 }
 
 /* =====================================
