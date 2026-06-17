@@ -28,14 +28,19 @@
         <h2>🍬 Docinhos da Bibi</h2>
       </div>
 
-      <nav>
+      <button class="menu-toggle" onclick="toggleMenu()">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <nav id="mobileMenu">
         <ul>
-          <li><a href="#inicio">Início</a></li>
-          <li><a href="#produtos">Produtos</a></li>
-          <li><a href="#como-funciona">Como Funciona</a></li>
-          <li><a href="#contato">Contato</a></li>
+          <li><a class="inicio" href="#inicio" onclick="toggleMenu()">Início</a></li>
+          <li><a class="inicio" href="#produtos" onclick="toggleMenu()">Produtos</a></li>
+          <li><a class="inicio" href="#como-funciona" onclick="toggleMenu()">Como Funciona</a></li>
+          <li><a class="inicio" href="#contato" onclick="toggleMenu()">Contato</a></li>
         </ul>
       </nav>
+
 
       <div class="cart-icon" onclick="toggleCart()">
         <i class="fa-solid fa-cart-shopping"></i>
