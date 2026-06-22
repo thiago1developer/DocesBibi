@@ -1243,3 +1243,70 @@ RESPONSIVIDO BOTÃO HAMBURGUER
     font-weight:600;
 
 }
+
+/* =========================
+   TOAST ALERT
+========================= */
+
+.toast{
+    position:fixed;
+
+    top:30px;
+    left:50%;
+
+    transform:
+    translateX(-50%)
+    translateY(-30px);
+
+    min-width:320px;
+    max-width:450px;
+
+    background:#fff;
+
+    border-radius:12px;
+
+    padding:16px 20px;
+
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    box-shadow:
+    0 8px 25px rgba(0,0,0,.15);
+
+    opacity:0;
+    visibility:hidden;
+
+    transition:.3s;
+
+    z-index:99999;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+
+    transform:
+    translateX(-50%)
+    translateY(0);
+}
+
+.toast-icon{
+    color:#ef4444;
+    font-size:1.3rem;
+}
+
+.toast-message{
+    color:#333;
+    font-weight:500;
+}
+
+@media(max-width:600px){
+
+    .toast{
+        width:90%;
+        min-width:auto;
+    }
+
+}
+

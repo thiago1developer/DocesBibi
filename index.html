@@ -28,17 +28,27 @@
         <h2>🍬 Docinhos da Bibi</h2>
       </div>
 
-      
       <nav id="mobileMenu">
         <ul>
-          <li><a class="inicio" href="#inicio" onclick="toggleMenu()">Início</a></li>
-          <li><a class="inicio" href="#produtos" onclick="toggleMenu()">Produtos</a></li>
-          <li><a class="inicio" href="#como-funciona" onclick="toggleMenu()">Como Funciona</a></li>
-          <li><a class="inicio" href="#contato" onclick="toggleMenu()">Contato</a></li>
+          <li>
+            <a class="inicio" href="#inicio" onclick="toggleMenu()">Início</a>
+          </li>
+          <li>
+            <a class="inicio" href="#produtos" onclick="toggleMenu()"
+              >Produtos</a
+            >
+          </li>
+          <li>
+            <a class="inicio" href="#como-funciona" onclick="toggleMenu()"
+              >Como Funciona</a
+            >
+          </li>
+          <li>
+            <a class="inicio" href="#contato" onclick="toggleMenu()">Contato</a>
+          </li>
         </ul>
       </nav>
-      
-      
+
       <div class="cart-icon" onclick="toggleCart()">
         <i class="fa-solid fa-cart-shopping"></i>
         <span id="cartCount">0</span>
@@ -47,7 +57,6 @@
       <button class="menu-toggle" onclick="toggleMenu()">
         <i class="fa-solid fa-bars"></i>
       </button>
-      
     </header>
 
     <!-- HERO -->
@@ -414,6 +423,14 @@
     >
       <i class="fa-brands fa-whatsapp"></i>
     </a>
+
+    <div id="toast" class="toast">
+      <div class="toast-icon">
+        <i class="fa-solid fa-circle-xmark"></i>
+      </div>
+
+      <div class="toast-message" id="toastMessage">Mensagem</div>
+    </div>
 
     <!-- SCRIPT -->
 

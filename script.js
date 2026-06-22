@@ -346,7 +346,7 @@ function addProductToCart() {
     ).value;
 
     if (type === "unidade" && quantity < 10) {
-      alert("Mínimo de 10 unidades por sabor.");
+      showToast("Mínimo de 10 unidades por sabor.");
 
       return;
     }
@@ -451,6 +451,8 @@ function addProductToCart() {
   localStorage.setItem("cart", JSON.stringify(cart));
 
   renderCart();
+
+  showToast("Produto adicionado ao carrinho!");
 
   closeProductModal();
 }
@@ -695,7 +697,7 @@ if (overlay) {
 
 function openCheckout() {
   if (cart.length === 0) {
-    alert("Adicione produtos ao carrinho.");
+    showToast("Adicione produtos ao carrinho.");
 
     return;
   }
@@ -966,11 +968,40 @@ function validateQuantity() {
 
 /* ANBURGUER BUTTON */
 
-function toggleMenu(){
+function toggleMenu() {
+  const menu = document.getElementById("mobileMenu");
 
-    const menu =
-    document.getElementById("mobileMenu");
+  menu.classList.toggle("active");
+}
 
-    menu.classList.toggle("active");
+function showToast(message) {
+  const toast = document.getElementById("toast");
 
+  const text = document.getElementById("toastMessage");
+
+  text.innerText = message;
+
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
+}
+
+/* =========================
+   TOAST ALERT
+========================= */
+
+function showToast(message) {
+  const toast = document.getElementById("toast");
+
+  const text = document.getElementById("toastMessage");
+
+  text.innerText = message;
+
+  toast.classList.add("show");
+
+  setTimeout(() => {
+    toast.classList.remove("show");
+  }, 3000);
 }
